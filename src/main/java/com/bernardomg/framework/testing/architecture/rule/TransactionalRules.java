@@ -77,6 +77,8 @@ public final class TransactionalRules {
         .that(new IsRepositoryNotSpringClass())
         .should()
         .notBeAnnotatedWith(org.springframework.transaction.annotation.Transactional.class)
+        .andShould()
+        .notBeAnnotatedWith(jakarta.transaction.Transactional.class)
         .because("repositories should not be transactional");
 
     /**
@@ -90,6 +92,8 @@ public final class TransactionalRules {
         .areNotInterfaces()
         .should()
         .beAnnotatedWith(jakarta.transaction.Transactional.class)
+        .andShould()
+        .notBeAnnotatedWith(org.springframework.transaction.annotation.Transactional.class)
         .because("services should be annotated as transactional");
 
     private TransactionalRules() {
