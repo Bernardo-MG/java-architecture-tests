@@ -29,6 +29,7 @@ import org.springframework.data.repository.Repository;
 import com.bernardomg.framework.testing.architecture.predicates.IsSyntheticClass;
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
+import com.tngtech.archunit.core.domain.PackageMatcher;
 
 /**
  * Checks if a class is a repository, but not a Spring repository.
@@ -36,14 +37,14 @@ import com.tngtech.archunit.core.domain.JavaClass;
 public final class IsRepositoryNotSpringClass extends DescribedPredicate<JavaClass> {
 
     /**
-     * TODO: careful when checking by package.
+     * Repository package matcher.
      */
-    private static final String    PACKAGE                 = ".repository";
+    private static final PackageMatcher PACKAGE                 = PackageMatcher.of("..repository..");
 
     /**
      * Predicate to check if it is a synthetic class.
      */
-    private final IsSyntheticClass syntheticClassPredicate = new IsSyntheticClass();
+    private final IsSyntheticClass      syntheticClassPredicate = new IsSyntheticClass();
 
     public IsRepositoryNotSpringClass() {
         super("repository classes");
@@ -51,8 +52,7 @@ public final class IsRepositoryNotSpringClass extends DescribedPredicate<JavaCla
 
     @Override
     public final boolean test(final JavaClass javaClass) {
-        return (javaClass.getPackageName()
-            .endsWith(PACKAGE)) && (!syntheticClassPredicate.test(javaClass))
+        return PACKAGE.matches(javaClass.getPackageName()) && (!syntheticClassPredicate.test(javaClass))
                 && (!javaClass.isAssignableTo(Repository.class));
     }
 

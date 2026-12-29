@@ -26,6 +26,7 @@ package com.bernardomg.framework.testing.architecture.predicates;
 
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
+import com.tngtech.archunit.core.domain.PackageMatcher;
 
 /**
  * Checks if a class is in a service package, which means inside package named "service".
@@ -33,19 +34,14 @@ import com.tngtech.archunit.core.domain.JavaClass;
 public final class IsInServicePackage extends DescribedPredicate<JavaClass> {
 
     /**
-     * Inner package.
+     * Service package matcher.
      */
-    private static final String    INNER_PACKAGE           = ".service.";
+    private static final PackageMatcher PACKAGE                 = PackageMatcher.of("..service..");
 
     /**
-     * Outer package.
+     * Predicate to check if it is a synthetic class.
      */
-    private static final String    OUTER_PACKAGE           = ".service";
-
-    /**
-     * TODO: this is meaningless here.
-     */
-    private final IsSyntheticClass syntheticClassPredicate = new IsSyntheticClass();
+    private final IsSyntheticClass      syntheticClassPredicate = new IsSyntheticClass();
 
     public IsInServicePackage() {
         super("class in service package");
@@ -53,9 +49,7 @@ public final class IsInServicePackage extends DescribedPredicate<JavaClass> {
 
     @Override
     public final boolean test(final JavaClass javaClass) {
-        final String packageName = javaClass.getPackageName();
-        return (packageName.contains(INNER_PACKAGE) || packageName.endsWith(OUTER_PACKAGE))
-                && !syntheticClassPredicate.test(javaClass);
+        return PACKAGE.matches(javaClass.getPackageName()) && !syntheticClassPredicate.test(javaClass);
     }
 
 }
