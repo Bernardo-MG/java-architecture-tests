@@ -60,7 +60,7 @@ public final class RepositoryRules {
         .and()
         .areInterfaces()
         .should()
-        .resideInAPackage("..domain.repository..")
+        .resideInAPackage("..domain..repository..")
         .because("repository interfaces should be in the domain repository package");
 
     /**
