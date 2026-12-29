@@ -56,12 +56,17 @@
             Handle Jakarta Transactional annotation.
          </action>
       </release>
-      <release version="1.0.9" date="2025-08-16" description="">
+      <release version="1.0.9" date="2026-08-16" description="Updated rules">
          <action dev="bmg" type="add">
             Repositories shouldn't be transactional, only services.
          </action>
          <action dev="bmg" type="add">
             Added test rules.
+         </action>
+      </release>
+      <release version="1.0.10" date="2026-12-29" description="Updated rules">
+         <action dev="bmg" type="add">
+            Updated transactional rules.
          </action>
       </release>
    </body>
