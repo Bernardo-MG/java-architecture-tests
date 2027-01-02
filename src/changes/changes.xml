@@ -74,7 +74,7 @@
             Updated repository rules.
          </action>
       </release>
-      <release version="1.0.11" date="2027-01-02" description="Rules fix">
+      <release version="1.0.12" date="2027-01-02" description="Rules fix">
          <action dev="bmg" type="fix">
             Allow empty case on logger rule.
          </action>
