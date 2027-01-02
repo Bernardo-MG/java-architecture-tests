@@ -42,16 +42,25 @@ import com.tngtech.archunit.lang.ArchRule;
 public final class CodingRules {
 
     /**
+     * Loggers should be private static final fields.
+     */
+    @ArchTest
+    static final ArchRule loggers_should_be_private_static_final = fields().that()
+        .haveRawType(Logger.class)
+        .should()
+        .bePrivate()
+        .andShould()
+        .beStatic()
+        .andShould()
+        .beFinal()
+        .because("loggers should be immutable")
+        .allowEmptyShould(true);
+
+    /**
      * Standard streams are not accessed.
      */
     @ArchTest
-    static final ArchRule  no_access_to_standard_streams          = NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
-
-    /**
-     * No component has access to upper packages.
-     */
-    @ArchTest
-    static final ArchRule  no_accesses_to_upper_package           = NO_CLASSES_SHOULD_DEPEND_UPPER_PACKAGES;
+    static final ArchRule no_access_to_standard_streams          = NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
 
     /**
      * There are no cycles between components.
@@ -65,36 +74,28 @@ public final class CodingRules {
     // .beFreeOfCycles();
 
     /**
+     * No component has access to upper packages.
+     */
+    @ArchTest
+    static final ArchRule no_accesses_to_upper_package           = NO_CLASSES_SHOULD_DEPEND_UPPER_PACKAGES;
+
+    /**
      * No use of deprecated API calls.
      */
     @ArchTest
-    static final ArchRule  no_deprecated_api_calls                = DEPRECATED_API_SHOULD_NOT_BE_USED;
+    static final ArchRule no_deprecated_api_calls                = DEPRECATED_API_SHOULD_NOT_BE_USED;
 
     /**
      * No field injection.
      */
     @ArchTest
-    static final ArchRule  no_field_injection                     = NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+    static final ArchRule no_field_injection                     = NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 
     /**
      * No generic exception is thrown.
      */
     @ArchTest
-    static final ArchRule  no_generic_exceptions                  = NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS;
-
-    /**
-     * Loggers should be private static final fields.
-     */
-    @ArchTest
-    private final ArchRule loggers_should_be_private_static_final = fields().that()
-        .haveRawType(Logger.class)
-        .should()
-        .bePrivate()
-        .andShould()
-        .beStatic()
-        .andShould()
-        .beFinal()
-        .because("loggers should be immutable");
+    static final ArchRule no_generic_exceptions                  = NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS;
 
     private CodingRules() {
         super();
